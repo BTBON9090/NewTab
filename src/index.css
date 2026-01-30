@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局样式：防止滚动条破坏美感 */
+body {
+  margin: 0;
+  overflow: hidden; 
+  background-color: #0f172a; /* 默认深色底 */
+}
