@@ -15,7 +15,7 @@ export const AppIcon = ({ app, isCommon = false }: AppIconProps) => {
   const menuRef = useRef<HTMLDivElement>(null); // 用于检测点击外部
   
   const hoverTimerRef = useRef<number | null>(null);
-  const IconComponent = typeof app.icon !== 'string' ? app.icon : null;
+  const IconComponent = typeof app.icon === 'function' ? app.icon : null;
 
   // 点击外部关闭菜单逻辑
   useEffect(() => {
@@ -89,7 +89,12 @@ export const AppIcon = ({ app, isCommon = false }: AppIconProps) => {
           <img src={app.icon} alt={app.name} style={iconStyle} className="object-contain" />
         ) : (
           <div style={iconStyle} className="text-white flex items-center justify-center">
-             {IconComponent && <IconComponent className="w-full h-full" />}
+            {IconComponent ? (
+              <IconComponent className="w-full h-full" />
+            ) : (
+              // If app.icon is not a string and not a function, display the first letter as a fallback.
+              <span className="text-lg font-bold opacity-50">{app.name.substring(0, 1)}</span>
+            )}
           </div>
         )}
 

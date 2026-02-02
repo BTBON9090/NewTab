@@ -152,6 +152,9 @@ export const SettingsPanel = () => {
                  <span className="text-xs px-2 py-0.5 bg-current text-[#151923] rounded-full">胶囊样式</span>
                </button>
              </div>
+
+             {/* 新增：容器宽度控制 */}
+             {renderCounter("容器最大宽度", "maxContainerWidth", 800, 2400, 50, "px")}
           </section>
 
           <hr className="border-white/5" />

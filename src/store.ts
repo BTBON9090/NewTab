@@ -16,28 +16,29 @@ export interface UIConfig {
   gridColumns: number;    // 每行显示数量
   bgBlur: number;         // 壁纸模糊
   bgBrightness: number;   // 壁纸亮度
+  layoutMode: 'center' | 'split';   // 布局模式：居中 | 分屏
   tabStyle: 'text' | 'capsule';// Tab 样式：文字模式 | 胶囊模式
-  
-  // [新增] 布局模式
-  layoutMode: 'center' | 'split';
+  // [新增] 容器最大宽度
+  maxContainerWidth: number; 
 }
 
 // [新增] 导出默认配置，供设置面板重置使用
 export const DEFAULT_UI_CONFIG: UIConfig = {
-  iconSize: 56,
+  iconSize: 64,
   borderRadius: 16,
-  outlineWidth: 3,
-  outlineOpacity: 0.5,
-  iconBgOpacity: 0.1,
-  iconBgBlur: 8,
+  outlineWidth: 4,
+  outlineOpacity: 0.4,
+  iconBgOpacity: 0.3,
+  iconBgBlur: 30,
   gapText: 8,
   innerLogoSize: 0.6,
   gridGap: 24,
-  gridColumns: 6,
-  bgBlur: 0,
+  gridColumns: 8,
+  bgBlur: 6,
   bgBrightness: 1,
   layoutMode: 'split',
-  tabStyle: 'text', // 默认文字样式
+  tabStyle: 'capsule', // 默认文字样式
+  maxContainerWidth: 814,
 };
 
 // 2. 定义整个应用的状态 (Interface)
